@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Image Slider</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+}
+
+/* Slider container */
+.slider {
+    width: 80%;
+    height: 300px;
+    margin: 50px auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+}
+
+/* Slide images */
+.slides {
+    display: flex;
+    width: 100%;
+    height: 200%;
+    transition: 0.6s ease;
+}
+
+.slide {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Hide radio buttons */
+input[type="radio"] {
+    display: none;
+}
+
+/* Navigation dots */
+nav {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+}
+
+nav label {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+}
+
+/* Slide controls */
+#s1:checked ~ .slides {
+    transform: translateX(0%);
+}
+#s2:checked ~ .slides {
+    transform: translateX(-100%);
+}
+#s3:checked ~ .slides {
+    transform: translateX(-200%);
+}
+#s4:checked ~ .slides {
+    transform: translateX(-300%);
+}
+
+/* Active dot */
+#s1:checked ~ nav label[for="s1"],
+#s2:checked ~ nav label[for="s2"],
+#s3:checked ~ nav label[for="s3"],
+#s4:checked ~ nav label[for="s4"] {
+    background: #ff6600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider">
+
+    <!-- Radio buttons -->
+    <input type="radio" name="slider" id="s1" checked>
+    <input type="radio" name="slider" id="s2">
+    <input type="radio" name="slider" id="s3">
+    <input type="radio" name="slider" id="s4">
+
+    <!-- Slides -->
+    <div class="slides">
+        <div class="slide">
+            <img src="https://images6.alphacoders.com/117/1179787.jpg" alt="image1">
+        </div>
+        <div class="slide">
+            <img src="https://www.supercars.net/blog/wp-content/uploads/2020/07/wallpaperflare.com_wallpaper-2-2.jpg" alt="image2">
+        </div>
+        <div class="slide">
+            <img src="https://w0.peakpx.com/wallpaper/502/346/HD-wallpaper-lamborghini-urus-2020-manhart-exterior-front-view-yellow-suv-tuning-urus-new-yellow-urus-italian-cars-manhart-lamborghini-urus-800-lamborghini.jpg" alt="image3">
+        </div>
+        <div class="slide">
+            <img src="https://w0.peakpx.com/wallpaper/658/495/HD-wallpaper-raptor-vossen-green-bronco-ford-ford-bronco-cars-truck-pickup-truck.jpg" alt="image4">
+        </div>
+    </div>
+
+    <!-- Navigation (nav tag used here) -->
+    <nav>
+        <label for="s1"></label>
+        <label for="s2"></label>
+        <label for="s3"></label>
+        <label for="s4"></label>
+    </nav>
+
+</div>
+
+</body>
+</html>
